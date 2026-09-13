@@ -19,6 +19,21 @@ const socialLinks = [
   },
 ];
 
+const ctaActions = [
+  {
+    label: "Envíame un correo",
+    href: "mailto:imadelg14@gmail.com",
+    icon: Mail,
+    primary: true,
+  },
+  {
+    label: "Conectar en LinkedIn",
+    href: "https://www.linkedin.com/in/adel-gannem/",
+    icon: IoLogoLinkedin,
+    primary: false,
+  },
+];
+
 export function Contact() {
   return (
     <section id="contacto" className="px-6 md:px-12 lg:px-24 py-24 md:py-32">
@@ -40,31 +55,31 @@ export function Contact() {
         </h2>
 
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-12 text-balance leading-relaxed">
-          Ya sea que tengas una pregunta, una propuesta interesante, o
-          simplemente quieras conectar, mi bandeja de entrada siempre está
-          abierta.
+          Ya sea que tengas una pregunta, una propuesta interesante, o simplemente quieras conectar,
+          mi bandeja de entrada siempre está abierta.
         </p>
 
+        {/* CTA Buttons iterados */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href="mailto:imadelg14@gmail.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-medium overflow-hidden hover:-translate-y-1 transition-all duration-300 shadow-xl shadow-primary/20"
-          >
-            <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
-            <Mail className="w-5 h-5 relative z-10" />
-            <span className="relative z-10">Envíame un correo</span>
-          </a>
-          <a
-            href="https://www.linkedin.com/preload/custom-invite/?vanityName=adel-gannem&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3BpnkCTfnLTP6rrButgeulYw%3D%3D"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-background border border-border hover:bg-secondary hover:-translate-y-1 transition-all duration-300 font-medium"
-          >
-            <IoLogoLinkedin className="w-5 h-5" />
-            Conectar en LinkedIn
-          </a>
+          {ctaActions.map(({ label, href, icon: Icon, primary }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={
+                primary
+                  ? "group relative inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-medium overflow-hidden hover:-translate-y-1 transition-all duration-300 shadow-xl shadow-primary/20"
+                  : "inline-flex items-center gap-2 px-8 py-4 rounded-full bg-background border border-border hover:bg-secondary hover:-translate-y-1 transition-all duration-300 font-medium"
+              }
+            >
+              {primary && (
+                <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
+              )}
+              <Icon className={`w-5 h-5 ${primary ? "relative z-10" : ""}`} />
+              <span className={primary ? "relative z-10" : ""}>{label}</span>
+            </a>
+          ))}
         </div>
       </div>
 
@@ -86,8 +101,7 @@ export function Contact() {
         </div>
 
         <p className="text-sm text-muted-foreground text-center md:text-right">
-          © {new Date().getFullYear()} AdelGann · Construido con React &
-          Tailwind.
+          © {new Date().getFullYear()} AdelGann · Construido con React & Tailwind.
         </p>
       </div>
     </section>

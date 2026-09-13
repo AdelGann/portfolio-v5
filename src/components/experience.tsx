@@ -2,23 +2,33 @@ import { ExternalLink } from "lucide-react";
 
 const experiences = [
   {
+    period: "2026 — Presente",
+    detailed: "Ago 2026 - Actual",
+    role: "Desarrollador Web",
+    company: "Ciotech",
+    description:
+      "Desarrollo full stack de plataformas web de alto rendimiento, diseñando arquitecturas modulares con Next.js y TypeScript e integrando flujos de trabajo asistidos por IA.",
+    technologies: ["React", "Next.js", "TypeScript", "Claude Code"],
+    current: true,
+  },
+  {
     period: "2025 — Presente",
-    detailed: "Abr 2025 - Actual",
-    role: "Desarrollador Fullstack",
+    detailed: "Jun 2025 - Actual",
+    role: "Frontend Developer",
     company: "Sineryx",
     description:
-      "Desarrollo de soluciones web completas, desde el frontend hasta el backend. Integración de APIs y bases de datos. Colaboración en equipos ágiles.",
-    technologies: ["React", "Node.js", "PostgreSQL", "REST APIs"],
+      "Desarrollo desde cero del sistema de gestión para proyectos de arquitectura y construcción, refactorización integral del flujo de citas médicas y soporte en automatizaciones con IA.",
+    technologies: ["React", "TypeScript", "Tailwind CSS", "REST APIs", "WebSockets"],
     current: true,
   },
   {
     period: "2024 — 2025",
-    detailed: "Ene 2024 - Abr 2025",
-    role: "Desarrollador Web",
-    company: "Sempiterno",
+    detailed: "May 2024 - Jul 2025",
+    role: "Frontend Developer",
+    company: "Sempiterno Group",
     description:
-      "Mi primer rol profesional donde crecí como desarrollador. Participé en múltiples proyectos web, aprendiendo las mejores prácticas de la industria y trabajando con tecnologías modernas.",
-    technologies: ["TypeScript", "React", "CSS", "Git", "REST APIs"],
+      "Desarrollo de módulos clínicos hospitalarios, backoffice logístico con tracking en tiempo real y plataforma de incubación con IA. Liderazgo del equipo frontend y dirección de la migración de un sistema legacy en PHP a React y TypeScript.",
+    technologies: ["React", "TypeScript", "Tailwind CSS", "WebSockets", "REST APIs", "Git"],
     current: false,
   },
 ];
