@@ -1,124 +1,144 @@
-import { Mail, ArrowDown, MapPin } from "lucide-react";
+import { Mail, ArrowDown, MapPin, FileDown, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const technologies = [
-  { name: "React", level: "Principal" },
-  { name: "Next.js", level: "Principal" },
-  { name: "TypeScript", level: "Principal" },
-  { name: "Tailwind CSS", level: "Principal" },
-  { name: "Node.js", level: "Backend" },
-  { name: "PostgreSQL", level: "Backend" },
-];
+import { HeroDecorations } from "@/components/decorations";
+import { RotatingRole } from "@/components/rotating-role";
+import { TechMarquee } from "@/components/tech-marquee";
+import { useInView } from "@/hooks/use-in-view";
+import { useCountUp } from "@/hooks/use-count-up";
 
 const stats = [
-  { value: "3+", label: "Años de experiencia" },
-  { value: "3", label: "Empresas" },
-  { value: "3", label: "Proyectos destacados" },
+  { value: 4, suffix: "+", label: "Años de experiencia" },
+  { value: 4, suffix: "", label: "Empresas" },
+  { value: 3, suffix: "", label: "Proyectos destacados" },
 ];
 
-export function Hero() {
+function Stat({
+  value,
+  suffix,
+  label,
+  active,
+}: {
+  value: number;
+  suffix: string;
+  label: string;
+  active: boolean;
+}) {
+  const count = useCountUp(value, active);
   return (
-    <section className="min-h-screen flex flex-col justify-center px-6 md:px-12 lg:px-24 py-20 relative overflow-hidden">
-      <div className="absolute top-1/4 right-1/4 w-72 h-72 bg-primary/20 dark:bg-primary/5 rounded-full blur-3xl pointer-events-none hidden md:block" />
-      <div className="absolute bottom-1/4 left-1/3 w-96 h-96 bg-primary/15 dark:bg-primary/3 rounded-full blur-3xl pointer-events-none hidden md:block" />
+    <div className="group">
+      <p className="text-3xl md:text-4xl font-bold text-primary transition-transform duration-300 group-hover:scale-110 origin-left">
+        {count}
+        {suffix}
+      </p>
+      <p className="text-sm text-muted-foreground">{label}</p>
+    </div>
+  );
+}
 
-      <div className="relative z-10">
-        <div className="flex flex-wrap items-center gap-3 mb-8">
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium tracking-wider uppercase bg-primary/10 text-primary rounded-full border border-primary/20">
-            <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+export function Hero() {
+  const { ref: statsRef, inView } = useInView<HTMLDivElement>({
+    threshold: 0.4,
+  });
+
+  return (
+    <section className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 py-24 md:px-12 lg:px-24">
+      <HeroDecorations />
+
+      <div className="relative z-10 w-full max-w-6xl">
+        <div className="mb-8 flex flex-wrap items-center gap-3">
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-xs font-medium uppercase tracking-wider text-primary">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-signal absolute inline-flex h-full w-full rounded-full bg-primary" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+            </span>
             Disponible para proyectos
           </span>
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-muted-foreground">
-            <MapPin className="w-3 h-3" />
-            Remoto / Híbrido
+            <MapPin className="h-3 w-3" />
+            Venezuela · Remoto / Híbrido
           </span>
         </div>
 
-        <div className="mb-6">
-          <p className="text-muted-foreground text-lg mb-2">Hola, soy</p>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-balance">
-            Adel Gannem
-          </h1>
-        </div>
+        <p className="mb-3 text-lg text-muted-foreground">Hola, soy</p>
+        <h1 className="mb-6 text-4xl font-bold tracking-tight text-balance sm:text-5xl md:text-7xl lg:text-8xl">
+          <span className="text-gradient">Adel Gannem</span>
+        </h1>
 
-        <div className="mb-8">
-          <p className="text-2xl md:text-3xl lg:text-4xl font-light text-muted-foreground">
-            <span className="text-foreground font-medium">
-              Desarrollador Fullstack
-            </span>{" "}
+        <div className="mb-8 max-w-3xl">
+          <p className="text-xl font-light leading-tight text-muted-foreground sm:text-2xl md:text-3xl lg:text-4xl">
+            Ingeniero Fullstack
           </p>
-        </div>
-
-        {/* Description */}
-        <p className="text-muted-foreground text-lg md:text-xl leading-relaxed max-w-2xl mb-10">
-          Transformo ideas en experiencias digitales. Especializado en construir
-          aplicaciones web modernas, escalables y con interfaces que los
-          usuarios aman.
-        </p>
-
-        {/* Technologies */}
-        <div className="mb-10">
-          <p className="text-xs uppercase tracking-widest text-muted-foreground mb-4">
-            Stack principal
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {technologies.map((tech) => (
-              <span
-                key={tech.name}
-                className="px-3 py-1.5 text-sm bg-secondary rounded-lg border border-border hover:border-primary/50 transition-colors cursor-default"
-              >
-                {tech.name}
-              </span>
-            ))}
+          <div className="mt-1 text-2xl font-light leading-tight sm:text-3xl md:text-4xl lg:text-5xl">
+            <RotatingRole />
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-4 mb-16">
-          <Button size="lg" asChild className="group">
+        <p className="mb-10 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+          Diseño y construyo productos digitales que conectan personas, datos y
+          procesos. Especializado en{" "}
+          <span className="font-medium text-foreground">
+            automatización, IA aplicada y desarrollo fullstack
+          </span>{" "}
+          para impulsar la transformación digital de las organizaciones.
+        </p>
+
+        <div className="mb-12 flex flex-wrap gap-4">
+          <Button
+            size="lg"
+            asChild
+            className="group glow-ring w-full justify-center sm:w-auto"
+          >
             <a
               href="mailto:imadelg14@gmail.com"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Mail className="w-4 h-4 mr-2" />
+              <Mail className="h-4 w-4" />
               Hablemos
-              <span className="ml-2 text-primary-foreground/80 group-hover:text-primary-foreground transition-colors">
-                imadelg14@gmail.com
-              </span>
             </a>
           </Button>
           <Button
             variant="outline"
             size="lg"
-            className="cursor-pointer"
+            className="w-full cursor-pointer justify-center sm:w-auto"
             onClick={() => window.open("/CV_Adel_Gannem.pdf", "_blank")}
           >
-              Descargar CV
-          
+            <FileDown className="h-4 w-4" />
+            Descargar CV
           </Button>
-          <Button variant="outline" size="lg" asChild>
-            <a href="#proyectos">Ver mi trabajo</a>
+          <Button
+            variant="ghost"
+            size="lg"
+            asChild
+            className="w-full justify-center sm:w-auto"
+          >
+            <a href="#proyectos">
+              <Sparkles className="h-4 w-4" />
+              Ver mi trabajo
+            </a>
           </Button>
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-3 gap-8 max-w-xl pb-5">
+        <div className="mb-10 max-w-3xl">
+          <p className="mb-3 text-xs uppercase tracking-widest text-muted-foreground">
+            Stack & herramientas
+          </p>
+          <TechMarquee />
+        </div>
+
+        <div
+          ref={statsRef}
+          className="grid max-w-xl grid-cols-3 gap-8 border-t border-border/60 pt-8"
+        >
           {stats.map((stat) => (
-            <div key={stat.label}>
-              <p className="text-3xl md:text-4xl font-bold text-primary">
-                {stat.value}
-              </p>
-              <p className="text-sm text-muted-foreground">{stat.label}</p>
-            </div>
+            <Stat key={stat.label} {...stat} active={inView} />
           ))}
         </div>
-        <div className="border border-border mb-12" />
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground animate-bounce">
+      <div className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-muted-foreground sm:flex">
         <span className="text-xs uppercase tracking-widest">Scroll</span>
-        <ArrowDown className="w-4 h-4" />
+        <ArrowDown className="h-4 w-4 animate-bounce" />
       </div>
     </section>
   );

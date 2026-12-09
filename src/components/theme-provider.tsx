@@ -25,7 +25,7 @@ export function ThemeProvider({
     () => (localStorage.getItem(storageKey) as Theme) || defaultTheme
   )
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     const root = window.document.documentElement
 
     root.classList.remove('light', 'dark')
@@ -42,7 +42,7 @@ export function ThemeProvider({
     root.classList.add(theme)
   }, [theme])
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     localStorage.setItem(storageKey, theme)
   }, [theme, storageKey])
 

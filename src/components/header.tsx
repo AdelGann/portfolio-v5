@@ -1,8 +1,11 @@
 import { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ModeToggle } from "@/components/mode-toggle";
+import { Button } from "@/components/ui/button";
 
 const navItems = [
+  { label: "Enfoque", href: "#capacidades" },
   { label: "Experiencia", href: "#experiencia" },
   { label: "Proyectos", href: "#proyectos" },
   { label: "Contacto", href: "#contacto" },
@@ -10,58 +13,128 @@ const navItems = [
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      const scrollTop = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setScrolled(scrollTop > 50);
+      setProgress(docHeight > 0 ? (scrollTop / docHeight) * 100 : 0);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        "fixed left-0 right-0 top-0 z-50 transition-all duration-300",
         scrolled
-          ? "bg-background/80 backdrop-blur-md border-b border-border"
+          ? "border-b border-border bg-background/80 backdrop-blur-md"
           : "bg-transparent",
       )}
     >
-      <div className="px-6 md:px-12 lg:px-24 py-4 flex items-center justify-between">
+      <div
+        className="absolute left-0 top-0 h-0.5 bg-gradient-to-r from-primary via-primary/70 to-primary/20 transition-[width] duration-150"
+        style={{ width: `${progress}%` }}
+      />
+
+      <div className="flex items-center justify-between px-6 py-4 md:px-12 lg:px-24">
         <a
           href="#"
-          className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+          className="flex items-center gap-2 transition-opacity hover:opacity-80"
         >
-          <img src="/logo.svg" alt="AdelGann Logo" width="32" height="32" className="h-8 w-auto block dark:hidden" />
-          <img src="/logo-dark.svg" alt="AdelGann Logo" width="32" height="32" className="h-8 w-auto hidden dark:block" />
-          <span className="text-lg font-medium hidden sm:inline-block">AdelGann</span>
+          <img
+            src="/logo.svg"
+            alt="AdelGann Logo"
+            width="32"
+            height="32"
+            className="block h-8 w-auto dark:hidden"
+          />
+          <img
+            src="/logo-dark.svg"
+            alt="AdelGann Logo"
+            width="32"
+            height="32"
+            className="hidden h-8 w-auto dark:block"
+          />
+          <span className="hidden text-lg font-medium sm:inline-block">
+            AdelGann
+          </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden items-center gap-8 md:flex">
           {navItems.map((item) => (
             <a
               key={item.label}
               href={item.href}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="group relative text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               {item.label}
+              <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 md:gap-4">
           <a
             href="mailto:imadelg14@gmail.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-muted-foreground hover:text-primary transition-colors hidden sm:block"
+            className="hidden text-sm text-muted-foreground transition-colors hover:text-primary lg:block"
           >
             imadelg14@gmail.com
           </a>
           <ModeToggle />
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </Button>
         </div>
+      </div>
+
+      <div
+        className={cn(
+          "overflow-hidden border-border bg-background/95 backdrop-blur-md transition-all duration-300 md:hidden",
+          menuOpen ? "max-h-96 border-t" : "max-h-0",
+        )}
+      >
+        <nav className="flex flex-col gap-1 px-6 py-4">
+          {navItems.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              onClick={() => setMenuOpen(false)}
+              className="rounded-lg px-3 py-3 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href="mailto:imadelg14@gmail.com"
+            onClick={() => setMenuOpen(false)}
+            className="mt-1 rounded-lg bg-primary px-3 py-3 text-center text-sm font-medium text-primary-foreground"
+          >
+            Hablemos
+          </a>
+        </nav>
       </div>
     </header>
   );

@@ -128,5 +128,376 @@
     @apply bg-background text-foreground;
   }
 }
- 
- 
+
+/* ============================================================
+   Base polish
+   ============================================================ */
+::selection {
+  background: color-mix(in oklch, var(--primary) 30%, transparent);
+  color: var(--foreground);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklch, var(--primary) 45%, transparent) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in oklch, var(--primary) 45%, transparent);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-26px) rotate(6deg); }
+}
+@keyframes float-y-reverse {
+  0%, 100% { transform: translateY(-18px) rotate(-4deg); }
+  50% { transform: translateY(10px) rotate(5deg); }
+}
+@keyframes scene-spin {
+  from { transform: rotateX(-18deg) rotateY(0deg); }
+  to { transform: rotateX(-18deg) rotateY(360deg); }
+}
+@keyframes ring-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+@keyframes grid-move {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 60px, 60px 0; }
+}
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(var(--orbit-radius, 150px)) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(var(--orbit-radius, 150px)) rotate(-360deg); }
+}
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -40px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+@keyframes role-in {
+  from { opacity: 0; transform: translateY(14px) rotateX(-40deg); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0) rotateX(0deg); filter: blur(0); }
+}
+@keyframes shimmer {
+  from { background-position: 200% center; }
+  to { background-position: -200% center; }
+}
+@keyframes border-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes signal {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+.animate-float { animation: float-y 8s ease-in-out infinite; }
+.animate-float-reverse { animation: float-y-reverse 9s ease-in-out infinite; }
+.animate-scene-spin { animation: scene-spin 26s linear infinite; }
+.animate-blob { animation: blob 18s ease-in-out infinite; }
+.animate-marquee { animation: marquee 38s linear infinite; }
+.animate-gradient-pan {
+  background-size: 200% 200%;
+  animation: gradient-pan 8s ease infinite;
+}
+.animate-role-in { animation: role-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-signal { animation: signal 2.4s ease-out infinite; }
+
+.pause-on-hover:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* ============================================================
+   3D decorations
+   ============================================================ */
+.scene-3d {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  transform-style: preserve-3d;
+  animation: scene-spin 26s linear infinite;
+}
+
+.scene-3d .ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklch, var(--primary) 55%, transparent);
+  box-shadow:
+    0 0 24px color-mix(in oklch, var(--primary) 22%, transparent),
+    inset 0 0 24px color-mix(in oklch, var(--primary) 12%, transparent);
+  animation: ring-pulse 5s ease-in-out infinite;
+}
+.scene-3d .ring:nth-child(1) { transform: rotateX(72deg) rotateY(0deg); animation-delay: 0s; }
+.scene-3d .ring:nth-child(2) { transform: rotateX(0deg) rotateY(72deg); animation-delay: 0.6s; }
+.scene-3d .ring:nth-child(3) { transform: rotateX(45deg) rotateY(45deg); animation-delay: 1.2s; }
+.scene-3d .ring:nth-child(4) {
+  inset: 18%;
+  transform: rotateX(70deg) rotateY(20deg);
+  animation-delay: 1.8s;
+}
+
+.scene-3d .core {
+  position: absolute;
+  inset: 38%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, color-mix(in oklch, var(--primary) 80%, white) 35%, color-mix(in oklch, var(--primary) 70%, black) 100%);
+  box-shadow:
+    0 0 40px color-mix(in oklch, var(--primary) 55%, transparent),
+    0 0 90px color-mix(in oklch, var(--primary) 28%, transparent);
+}
+
+.scene-3d .orbit-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 14px var(--primary);
+  animation: orbit 9s linear infinite;
+}
+.scene-3d .orbit-dot:nth-child(6) { --orbit-radius: 150px; animation-duration: 9s; }
+.scene-3d .orbit-dot:nth-child(7) { --orbit-radius: 120px; animation-duration: 13s; animation-direction: reverse; }
+.scene-3d .orbit-dot:nth-child(8) { --orbit-radius: 90px; animation-duration: 7s; }
+
+/* Wireframe cube */
+.cube-3d {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  transform-style: preserve-3d;
+  animation: scene-spin 18s linear infinite;
+}
+.cube-3d .face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in oklch, var(--primary) 65%, transparent);
+  background: color-mix(in oklch, var(--primary) 6%, transparent);
+  box-shadow: 0 0 18px color-mix(in oklch, var(--primary) 18%, transparent);
+}
+.cube-3d .face:nth-child(1) { transform: translateZ(45px); }
+.cube-3d .face:nth-child(2) { transform: rotateY(180deg) translateZ(45px); }
+.cube-3d .face:nth-child(3) { transform: rotateY(90deg) translateZ(45px); }
+.cube-3d .face:nth-child(4) { transform: rotateY(-90deg) translateZ(45px); }
+.cube-3d .face:nth-child(5) { transform: rotateX(90deg) translateZ(45px); }
+.cube-3d .face:nth-child(6) { transform: rotateX(-90deg) translateZ(45px); }
+
+/* Perspective grid floor */
+.grid-floor {
+  position: absolute;
+  inset: -20% -40% -40%;
+  transform: rotateX(72deg);
+  transform-origin: center bottom;
+  background-image:
+    linear-gradient(to right, color-mix(in oklch, var(--primary) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, var(--primary) 22%, transparent) 1px, transparent 1px);
+  background-size: 60px 60px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 100%, black 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse at 50% 100%, black 0%, transparent 72%);
+  animation: grid-move 6s linear infinite;
+}
+
+/* Floating geometric chip */
+.geo-chip {
+  position: absolute;
+  border: 1px solid color-mix(in oklch, var(--primary) 45%, transparent);
+  background: linear-gradient(135deg, color-mix(in oklch, var(--primary) 16%, transparent), transparent 70%);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 0 30px color-mix(in oklch, var(--primary) 12%, transparent);
+  border-radius: 18px;
+}
+
+/* ============================================================
+   Effects & helpers
+   ============================================================ */
+.text-gradient {
+  background: linear-gradient(120deg, var(--foreground) 10%, color-mix(in oklch, var(--primary) 85%, var(--foreground)) 55%, var(--foreground) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-primary {
+  background: linear-gradient(100deg, var(--primary), color-mix(in oklch, var(--primary) 55%, white), var(--primary));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+.glass {
+  background: color-mix(in oklch, var(--card) 65%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glow-ring {
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--primary) 24%, transparent),
+    0 0 40px -8px color-mix(in oklch, var(--primary) 35%, transparent);
+}
+
+.card-hover-glow {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.card-hover-glow:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in oklch, var(--primary) 45%, var(--border));
+  box-shadow:
+    0 20px 50px -20px color-mix(in oklch, var(--primary) 35%, transparent),
+    0 0 0 1px color-mix(in oklch, var(--primary) 20%, transparent);
+}
+
+/* Tilt card */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  will-change: transform;
+}
+.tilt-card .tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklch, var(--primary) 22%, transparent),
+    transparent 65%
+  );
+}
+.tilt-card:hover .tilt-glare {
+  opacity: 1;
+}
+
+/* Marquee mask */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+/* Animated gradient border wrapper */
+.gborder {
+  position: relative;
+  border-radius: var(--radius);
+  padding: 1px;
+  overflow: hidden;
+}
+.gborder::before {
+  content: "";
+  position: absolute;
+  inset: -150%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    color-mix(in oklch, var(--primary) 70%, transparent) 60deg,
+    transparent 120deg,
+    transparent 240deg,
+    color-mix(in oklch, var(--primary) 40%, transparent) 300deg,
+    transparent 360deg
+  );
+  animation: border-spin 8s linear infinite;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.gborder:hover::before,
+.gborder:focus-within::before {
+  opacity: 1;
+}
+.gborder > * {
+  position: relative;
+  border-radius: calc(var(--radius) - 1px);
+}
+
+/* Timeline line */
+.timeline-line {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklch, var(--primary) 60%, transparent) 12%,
+    color-mix(in oklch, var(--primary) 60%, transparent) 88%,
+    transparent
+  );
+}
+
+/* Theme switch transition */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    fill 0.45s ease,
+    stroke 0.45s ease,
+    box-shadow 0.45s ease !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-reveal 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0% at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+  to {
+    clip-path: circle(150% at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

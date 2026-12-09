@@ -2,14 +2,25 @@ import { Suspense, lazy } from "react";
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
 
-const Experience = lazy(() => import("@/components/experience").then(m => ({ default: m.Experience })));
-const Projects = lazy(() => import("@/components/projects").then(m => ({ default: m.Projects })));
-const Contact = lazy(() => import("@/components/contact").then(m => ({ default: m.Contact })));
+const Capabilities = lazy(() =>
+  import("@/components/capabilities").then((m) => ({
+    default: m.Capabilities,
+  })),
+);
+const Experience = lazy(() =>
+  import("@/components/experience").then((m) => ({ default: m.Experience })),
+);
+const Projects = lazy(() =>
+  import("@/components/projects").then((m) => ({ default: m.Projects })),
+);
+const Contact = lazy(() =>
+  import("@/components/contact").then((m) => ({ default: m.Contact })),
+);
 
 export const metadata = {
-  title: "Adel Gannem - Developer",
+  title: "Adel Gannem - Fullstack · Automatización e IA",
   description:
-    "Desarrollador Web especializado en React, Next.js, TypeScript y Tailwind CSS. 3 años de experiencia construyendo aplicaciones web modernas.",
+    "Ingeniero fullstack especializado en automatización, inteligencia artificial y transformación digital. Construyo soluciones con React, Next.js, TypeScript y Python.",
   requiresAuth: false,
 };
 
@@ -18,7 +29,14 @@ export default function Page() {
     <main className="min-h-screen">
       <Header />
       <Hero />
-      <Suspense fallback={<div className="h-screen w-full flex items-center justify-center"><div className="w-8 h-8 rounded-full border-4 border-primary border-t-transparent animate-spin"></div></div>}>
+      <Suspense
+        fallback={
+          <div className="flex h-screen w-full items-center justify-center">
+            <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+          </div>
+        }
+      >
+        <Capabilities />
         <Experience />
         <Projects />
         <Contact />
