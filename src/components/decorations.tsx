@@ -16,7 +16,7 @@ export function HeroDecorations() {
       </div>
 
       {/* 3D gyroscope */}
-      <div className="absolute right-[4%] top-1/2 hidden -translate-y-1/2 [perspective:1400px] lg:block">
+      <div className="absolute -right-10 top-16 scale-[0.5] opacity-50 [perspective:1400px] sm:-right-8 sm:top-20 sm:scale-[0.65] sm:opacity-60 md:right-0 md:top-1/2 md:-translate-y-1/2 md:scale-[0.85] md:opacity-100 lg:right-[4%] lg:scale-100">
         <div className="scene-3d">
           <span className="ring" />
           <span className="ring" />
@@ -30,7 +30,7 @@ export function HeroDecorations() {
       </div>
 
       {/* Wireframe cube */}
-      <div className="absolute left-[6%] top-[14%] hidden xl:block [perspective:800px]">
+      <div className="absolute -left-8 bottom-24 scale-[0.6] opacity-40 [perspective:800px] sm:left-2 sm:bottom-28 sm:scale-75 sm:opacity-50 md:opacity-70 xl:bottom-auto xl:left-[6%] xl:top-[14%] xl:scale-100 xl:opacity-100">
         <div className="animate-float [animation-duration:10s]">
           <div className="cube-3d">
             <span className="face" />
@@ -44,13 +44,13 @@ export function HeroDecorations() {
       </div>
 
       {/* Floating geometric chips */}
-      <div className="animate-float absolute left-[42%] top-[12%] hidden h-14 w-14 rotate-12 md:block">
+      <div className="animate-float absolute left-[6%] top-[22%] h-8 w-8 rotate-12 opacity-50 sm:h-12 sm:w-12 sm:opacity-100 md:left-[42%] md:top-[12%] md:h-14 md:w-14">
         <div className="geo-chip h-full w-full" />
       </div>
-      <div className="animate-float-reverse absolute right-[26%] top-[12%] hidden h-8 w-8 rotate-45 md:block">
+      <div className="animate-float-reverse absolute right-[8%] top-[38%] h-6 w-6 rotate-45 opacity-50 sm:h-8 sm:w-8 sm:opacity-100 md:right-[26%] md:top-[12%]">
         <div className="geo-chip h-full w-full" />
       </div>
-      <div className="animate-float absolute bottom-[18%] right-[22%] hidden h-10 w-10 -rotate-12 lg:block [animation-delay:-3s]">
+      <div className="animate-float absolute bottom-[30%] right-[10%] h-7 w-7 -rotate-12 opacity-40 [animation-delay:-3s] sm:h-10 sm:w-10 sm:opacity-100 lg:bottom-[18%] lg:right-[22%]">
         <div className="geo-chip h-full w-full" />
       </div>
 
