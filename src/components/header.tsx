@@ -5,11 +5,11 @@ import { ModeToggle } from "@/components/mode-toggle";
 import { Button } from "@/components/ui/button";
 
 const navItems = [
-  { label: "Enfoque", href: "#capacidades" },
-  { label: "Experiencia", href: "#experiencia" },
-  { label: "Proyectos", href: "#proyectos" },
-  { label: "Artículos", href: "#articulos" },
-  { label: "Contacto", href: "#contacto" },
+  { label: "Enfoque", href: "/#capacidades" },
+  { label: "Experiencia", href: "/#experiencia" },
+  { label: "Proyectos", href: "/#proyectos" },
+  { label: "Artículos", href: "/articulos" },
+  { label: "Contacto", href: "/#contacto" },
 ];
 
 export function Header() {
@@ -54,7 +54,7 @@ export function Header() {
 
       <div className="flex items-center justify-between px-6 py-4 md:px-12 lg:px-24">
         <a
-          href="#"
+          href="/"
           className="flex items-center gap-2 transition-opacity hover:opacity-80"
         >
           <img

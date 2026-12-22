@@ -13,9 +13,6 @@ const Experience = lazy(() =>
 const Projects = lazy(() =>
   import("@/components/projects").then((m) => ({ default: m.Projects })),
 );
-const Articles = lazy(() =>
-  import("@/components/articles").then((m) => ({ default: m.Articles })),
-);
 const Contact = lazy(() =>
   import("@/components/contact").then((m) => ({ default: m.Contact })),
 );
@@ -42,7 +39,6 @@ export default function Page() {
         <Capabilities />
         <Experience />
         <Projects />
-        <Articles />
         <Contact />
       </Suspense>
     </main>
