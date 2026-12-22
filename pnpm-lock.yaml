@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@amazing-router/core':
-        specifier: ^1.9.0
-        version: 1.9.3(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(vite@8.0.16(@types/node@24.13.0)(jiti@2.7.0))
+        specifier: ^1.9.5
+        version: 1.9.5(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(vite@8.0.16(@types/node@24.13.0)(jiti@2.7.0))
       '@amazing-router/react':
-        specifier: ^1.2.0
-        version: 1.2.4(react-dom@19.2.7(react@19.2.7))(react-router@7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)(vite@8.0.16(@types/node@24.13.0)(jiti@2.7.0))
+        specifier: ^1.2.5
+        version: 1.2.5(react-dom@19.2.7(react@19.2.7))(react-router@7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)(vite@8.0.16(@types/node@24.13.0)(jiti@2.7.0))
       '@fontsource-variable/geist-mono':
         specifier: ^5.2.7
         version: 5.2.8
@@ -238,8 +238,8 @@ packages:
     resolution: {integrity: sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw==}
     engines: {node: '>=10'}
 
-  '@amazing-router/core@1.9.3':
-    resolution: {integrity: sha512-uBurhSTsGQlFFqVXyLwKLHobf4DRoCxlZQHVBREtrdyH+8Iy9Gan7CUelqyv4OqbiwY+dNr9Hiw2GeUg5Otv6Q==}
+  '@amazing-router/core@1.9.5':
+    resolution: {integrity: sha512-DVJeZYlcQfeQRF4BCKbZmEExrVMoF97PRdrYSQJRBxZjrG3oxAzKJ29hp+6+Nb8L42bVT/ZD9wsSzZHyuOMtjw==}
     engines: {node: '>=18.0.0'}
     hasBin: true
     peerDependencies:
@@ -251,8 +251,8 @@ packages:
       webpack:
         optional: true
 
-  '@amazing-router/react@1.2.4':
-    resolution: {integrity: sha512-klEKOJo8or6rffPE9OKkvN7i/88F9A5a4HhCBHGMUVHp4APiQdw4PNH42NfAJqeNNuWSsXuMGu1eUZPYWgrmVw==}
+  '@amazing-router/react@1.2.5':
+    resolution: {integrity: sha512-6kQL9a5mcRshplBNRwXzmiOQ9yKav5KMIiyThMerLFHHwf60U4xkOuE8+J/D/6eLX3NC4GWFtZJUfeA82KlyZA==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -2839,7 +2839,7 @@ snapshots:
 
   '@alloc/quick-lru@5.2.0': {}
 
-  '@amazing-router/core@1.9.3(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(vite@8.0.16(@types/node@24.13.0)(jiti@2.7.0))':
+  '@amazing-router/core@1.9.5(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(vite@8.0.16(@types/node@24.13.0)(jiti@2.7.0))':
     dependencies:
       cac: 7.0.0
       picocolors: 1.1.1
@@ -2848,9 +2848,9 @@ snapshots:
       unplugin: 3.0.0
       vite: 8.0.16(@types/node@24.13.0)(jiti@2.7.0)
 
-  '@amazing-router/react@1.2.4(react-dom@19.2.7(react@19.2.7))(react-router@7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)(vite@8.0.16(@types/node@24.13.0)(jiti@2.7.0))':
+  '@amazing-router/react@1.2.5(react-dom@19.2.7(react@19.2.7))(react-router@7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)(vite@8.0.16(@types/node@24.13.0)(jiti@2.7.0))':
     dependencies:
-      '@amazing-router/core': 1.9.3(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(vite@8.0.16(@types/node@24.13.0)(jiti@2.7.0))
+      '@amazing-router/core': 1.9.5(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(vite@8.0.16(@types/node@24.13.0)(jiti@2.7.0))
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)
       react-router: 7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)

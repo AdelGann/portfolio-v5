@@ -10,8 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@amazing-router/core": "^1.9.0",
-    "@amazing-router/react": "^1.2.0",
+    "@amazing-router/core": "^1.9.5",
+    "@amazing-router/react": "^1.2.5",
     "@fontsource-variable/geist-mono": "^5.2.7",
     "@fontsource/geist": "^5.2.8",
     "@hookform/resolvers": "^3.9.1",
