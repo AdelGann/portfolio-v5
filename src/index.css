@@ -479,15 +479,30 @@ html.theme-transitioning *::after {
 
 ::view-transition-new(root) {
   z-index: 2;
-  animation: theme-reveal 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  animation-name: var(--theme-reveal, theme-reveal-down);
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  animation-fill-mode: both;
+  animation-iteration-count: 1;
 }
 
-@keyframes theme-reveal {
+/* Light -> Dark: diagonal edge (y = x + c) sweeping top -> bottom */
+@keyframes theme-reveal-down {
   from {
-    clip-path: circle(0% at var(--theme-x, 50%) var(--theme-y, 50%));
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 -100vw);
   }
   to {
-    clip-path: circle(150% at var(--theme-x, 50%) var(--theme-y, 50%));
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% + 100vw), 0 100%);
+  }
+}
+
+/* Dark -> Light: diagonal edge (y = x + c) sweeping bottom -> top */
+@keyframes theme-reveal-up {
+  from {
+    clip-path: polygon(0 100%, 100% 100%, 100% calc(100% + 100vw), 0 100%);
+  }
+  to {
+    clip-path: polygon(0 100%, 100% 100%, 100% 0, 0 -100vw);
   }
 }
 

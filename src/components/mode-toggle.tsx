@@ -1,5 +1,4 @@
 import { flushSync } from "react-dom"
-import type { MouseEvent as ReactMouseEvent } from "react"
 import { Moon, Sun } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -20,10 +19,16 @@ type DocumentWithViewTransition = Document & {
 export function ModeToggle() {
   const { setTheme } = useTheme()
 
-  const changeTheme = (next: ThemeOption, event?: ReactMouseEvent) => {
+  const changeTheme = (next: ThemeOption) => {
     const root = document.documentElement
-    root.style.setProperty("--theme-x", event ? `${event.clientX}px` : "50%")
-    root.style.setProperty("--theme-y", event ? `${event.clientY}px` : "50%")
+    const systemIsDark = window.matchMedia(
+      "(prefers-color-scheme: dark)",
+    ).matches
+    const targetIsDark = next === "dark" || (next === "system" && systemIsDark)
+    root.style.setProperty(
+      "--theme-reveal",
+      targetIsDark ? "theme-reveal-down" : "theme-reveal-up",
+    )
 
     const run = () => {
       const doc = document as DocumentWithViewTransition
@@ -53,13 +58,13 @@ export function ModeToggle() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={(event) => changeTheme("light", event)}>
+        <DropdownMenuItem onClick={() => changeTheme("light")}>
           Light
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={(event) => changeTheme("dark", event)}>
+        <DropdownMenuItem onClick={() => changeTheme("dark")}>
           Dark
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={(event) => changeTheme("system", event)}>
+        <DropdownMenuItem onClick={() => changeTheme("system")}>
           System
         </DropdownMenuItem>
       </DropdownMenuContent>
