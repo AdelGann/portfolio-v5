@@ -74,7 +74,7 @@ export function Capabilities() {
             return (
               <Reveal key={capability.title} delay={index * 100}>
                 <TiltCard className="h-full rounded-2xl">
-                  <div className="group relative flex h-full flex-col rounded-2xl border border-border bg-card/70 p-6 backdrop-blur-sm transition-colors duration-300 hover:border-primary/40">
+                  <div className="group relative flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-colors duration-300 hover:border-primary/40">
                     <div className="mb-5 flex items-center justify-between">
                       <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">
                         <Icon className="h-6 w-6" />

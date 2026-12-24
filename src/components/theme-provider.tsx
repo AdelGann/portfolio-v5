@@ -30,26 +30,36 @@ export function ThemeProvider({
 
     root.classList.remove('light', 'dark')
 
-    if (theme === 'system') {
-      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
-        .matches
-        ? 'dark'
-        : 'light'
-      root.classList.add(systemTheme)
-      return
-    }
+    const resolvedTheme =
+      theme === 'system'
+        ? window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light'
+        : theme
 
-    root.classList.add(theme)
+    root.classList.add(resolvedTheme)
+    root.style.colorScheme = resolvedTheme
+
+    const favicon = document.querySelector<HTMLLinkElement>(
+      'link[rel="icon"]',
+    )
+    if (favicon) {
+      favicon.href =
+        resolvedTheme === 'dark' ? '/logo-dark.svg' : '/logo.svg'
+    }
   }, [theme])
 
   React.useLayoutEffect(() => {
     localStorage.setItem(storageKey, theme)
   }, [theme, storageKey])
 
-  const value = {
-    theme,
-    setTheme,
-  }
+  const value = React.useMemo(
+    () => ({
+      theme,
+      setTheme,
+    }),
+    [theme],
+  )
 
   return (
     <ThemeProviderContext.Provider value={value}>

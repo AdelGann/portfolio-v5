@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { Link } from "@amazing-router/react";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ModeToggle } from "@/components/mode-toggle";
@@ -14,21 +15,41 @@ const navItems = [
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let raf = 0;
+
+    const update = () => {
       const scrollTop = window.scrollY;
+      const isScrolled = scrollTop > 50;
+
+      setScrolled((prev) => (prev === isScrolled ? prev : isScrolled));
+
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
-      setScrolled(scrollTop > 50);
-      setProgress(docHeight > 0 ? (scrollTop / docHeight) * 100 : 0);
+      const width = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      if (progressRef.current) {
+        progressRef.current.style.width = `${width}%`;
+      }
     };
 
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => {
+      if (!raf) {
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          update();
+        });
+      }
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   useEffect(() => {
@@ -43,18 +64,19 @@ export function Header() {
       className={cn(
         "fixed left-0 right-0 top-0 z-50 transition-all duration-300",
         scrolled
-          ? "border-b border-border bg-background/80 backdrop-blur-md"
+          ? "border-b border-border bg-background/95"
           : "bg-transparent",
       )}
     >
       <div
-        className="absolute left-0 top-0 h-0.5 bg-gradient-to-r from-primary via-primary/70 to-primary/20 transition-[width] duration-150"
-        style={{ width: `${progress}%` }}
+        ref={progressRef}
+        className="absolute left-0 top-0 h-0.5 bg-gradient-to-r from-primary via-primary/70 to-primary/20"
+        style={{ width: "0%" }}
       />
 
       <div className="flex items-center justify-between px-6 py-4 md:px-12 lg:px-24">
-        <a
-          href="/"
+        <Link
+          to="/"
           className="flex items-center gap-2 transition-opacity hover:opacity-80"
         >
           <img
@@ -74,18 +96,18 @@ export function Header() {
           <span className="hidden text-lg font-medium sm:inline-block">
             AdelGann
           </span>
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
           {navItems.map((item) => (
-            <a
+            <Link
               key={item.label}
-              href={item.href}
+              to={item.href}
               className="group relative text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               {item.label}
               <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover:w-full" />
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -113,20 +135,20 @@ export function Header() {
 
       <div
         className={cn(
-          "overflow-hidden border-border bg-background/95 backdrop-blur-md transition-all duration-300 md:hidden",
+          "overflow-hidden border-border bg-background transition-all duration-300 md:hidden",
           menuOpen ? "max-h-96 border-t" : "max-h-0",
         )}
       >
         <nav className="flex flex-col gap-1 px-6 py-4">
           {navItems.map((item) => (
-            <a
+            <Link
               key={item.label}
-              href={item.href}
+              to={item.href}
               onClick={() => setMenuOpen(false)}
               className="rounded-lg px-3 py-3 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
           <a
             href="mailto:imadelg14@gmail.com"

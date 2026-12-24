@@ -47,7 +47,7 @@ export function Contact() {
       <Reveal>
         <div className="gborder relative rounded-3xl">
           <div className="relative overflow-hidden rounded-3xl border border-border/50 bg-secondary/30 px-6 py-20 text-center md:py-28 dark:bg-secondary/10">
-            <div className="animate-blob pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-[120px]" />
+            <div className="glow-orb animate-blob pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[620px] w-[620px] -translate-x-1/2 -translate-y-1/2" />
 
             <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-xs font-semibold uppercase tracking-widest text-foreground shadow-sm">
               <span className="relative flex h-2 w-2">

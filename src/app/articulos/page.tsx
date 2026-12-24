@@ -1,12 +1,6 @@
-import { Suspense, lazy } from "react";
 import { Header } from "@/components/header";
-
-const Articles = lazy(() =>
-  import("@/components/articles").then((m) => ({ default: m.Articles })),
-);
-const Contact = lazy(() =>
-  import("@/components/contact").then((m) => ({ default: m.Contact })),
-);
+import { Articles } from "@/components/articles";
+import { Contact } from "@/components/contact";
 
 export const metadata = {
   title: "Artículos - Adel Gannem",
@@ -19,16 +13,8 @@ export default function Page() {
   return (
     <main className="min-h-screen">
       <Header />
-      <Suspense
-        fallback={
-          <div className="flex min-h-screen w-full items-center justify-center">
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
-          </div>
-        }
-      >
-        <Articles />
-        <Contact />
-      </Suspense>
+      <Articles />
+      <Contact />
     </main>
   );
 }

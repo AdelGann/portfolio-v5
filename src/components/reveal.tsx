@@ -33,7 +33,7 @@ export function Reveal({
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
       className={cn(
-        "transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform",
+        "transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
         inView
           ? "opacity-100 translate-x-0 translate-y-0 scale-100"
           : hiddenStyles[direction],

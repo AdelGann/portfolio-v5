@@ -93,14 +93,14 @@ function ExperienceCard({ item }: { item: ExperienceItem }) {
   return (
     <div
       className={cn(
-        "group relative overflow-hidden rounded-2xl border bg-card/70 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 md:p-7",
+        "group relative overflow-hidden rounded-2xl border bg-card p-6 transition-all duration-500 hover:-translate-y-1 md:p-7",
         item.featured
           ? "border-primary/30 shadow-[0_20px_60px_-30px] shadow-primary/40 hover:border-primary/50"
           : "border-border hover:border-primary/30",
       )}
     >
       {item.featured && (
-        <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-primary/15 blur-3xl" />
+        <div className="glow-orb pointer-events-none absolute -right-16 -top-16 h-64 w-64" />
       )}
 
       <div className="relative">

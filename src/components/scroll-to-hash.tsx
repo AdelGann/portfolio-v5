@@ -1,40 +1,52 @@
-import { useEffect } from "react";
+import { useLayoutEffect, useRef } from "react";
+import { useLocation } from "@amazing-router/react";
 
 export function ScrollToHash() {
-  useEffect(() => {
+  const location = useLocation();
+  const previousPath = useRef<string | null>(null);
+
+  useLayoutEffect(() => {
     let frame = 0;
     let attempts = 0;
+    let cancelled = false;
+
+    const pathChanged =
+      previousPath.current !== null &&
+      previousPath.current !== location.pathname;
+    previousPath.current = location.pathname;
+
+    if (!location.hash) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+
+    const targetId = decodeURIComponent(location.hash.slice(1));
 
     const tryScroll = () => {
-      const hash = window.location.hash;
-      if (!hash) return;
+      if (cancelled) return;
 
-      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      const target = document.getElementById(targetId);
       if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.scrollIntoView({
+          behavior: pathChanged ? "instant" : "smooth",
+          block: "start",
+        });
         return;
       }
 
-      if (attempts < 90) {
+      if (attempts < 120) {
         attempts += 1;
         frame = requestAnimationFrame(tryScroll);
       }
     };
 
-    const handleHashChange = () => {
-      attempts = 0;
-      cancelAnimationFrame(frame);
-      tryScroll();
-    };
-
     tryScroll();
-    window.addEventListener("hashchange", handleHashChange);
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(frame);
-      window.removeEventListener("hashchange", handleHashChange);
     };
-  }, []);
+  }, [location.key, location.pathname, location.hash]);
 
   return null;
 }

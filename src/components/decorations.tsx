@@ -7,8 +7,8 @@ export function HeroDecorations() {
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
       {/* Gradient blobs */}
-      <div className="animate-blob absolute -top-24 right-[8%] h-80 w-80 rounded-full bg-primary/20 blur-[110px] dark:bg-primary/10" />
-      <div className="animate-blob absolute bottom-[5%] left-[4%] h-96 w-96 rounded-full bg-primary/15 blur-[130px] dark:bg-primary/10 [animation-delay:-6s]" />
+      <div className="glow-orb animate-blob absolute -top-24 right-[8%] h-96 w-96" />
+      <div className="glow-orb animate-blob absolute bottom-[5%] left-[4%] h-[28rem] w-[28rem] [animation-delay:-6s]" />
 
       {/* Perspective grid floor */}
       <div className="absolute inset-x-0 bottom-0 h-[55%] [perspective:700px] [perspective-origin:50%_100%]">
@@ -65,7 +65,7 @@ export function SectionGlow({ className }: { className?: string }) {
     <div
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute -z-10 h-[420px] w-[420px] rounded-full bg-primary/10 blur-[130px] dark:bg-primary/5",
+        "glow-orb pointer-events-none absolute -z-10 h-[520px] w-[520px]",
         className,
       )}
     />

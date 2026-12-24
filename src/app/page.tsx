@@ -1,21 +1,9 @@
-import { Suspense, lazy } from "react";
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
-
-const Capabilities = lazy(() =>
-  import("@/components/capabilities").then((m) => ({
-    default: m.Capabilities,
-  })),
-);
-const Experience = lazy(() =>
-  import("@/components/experience").then((m) => ({ default: m.Experience })),
-);
-const Projects = lazy(() =>
-  import("@/components/projects").then((m) => ({ default: m.Projects })),
-);
-const Contact = lazy(() =>
-  import("@/components/contact").then((m) => ({ default: m.Contact })),
-);
+import { Capabilities } from "@/components/capabilities";
+import { Experience } from "@/components/experience";
+import { Projects } from "@/components/projects";
+import { Contact } from "@/components/contact";
 
 export const metadata = {
   title: "Adel Gannem - Fullstack · Automatización e IA",
@@ -29,18 +17,10 @@ export default function Page() {
     <main className="min-h-screen">
       <Header />
       <Hero />
-      <Suspense
-        fallback={
-          <div className="flex h-screen w-full items-center justify-center">
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
-          </div>
-        }
-      >
-        <Capabilities />
-        <Experience />
-        <Projects />
-        <Contact />
-      </Suspense>
+      <Capabilities />
+      <Experience />
+      <Projects />
+      <Contact />
     </main>
   );
 }

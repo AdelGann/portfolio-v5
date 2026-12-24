@@ -97,7 +97,7 @@ export function Projects() {
               <TiltCard className="rounded-2xl" intensity={4}>
                 <div className="gborder rounded-2xl">
                   <div className="group relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-colors duration-500 hover:border-primary/30 md:p-8">
-                    <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-primary/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
+                    <div className="glow-orb pointer-events-none absolute -right-20 -top-20 h-64 w-64 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
                     <div className="relative">
                       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">

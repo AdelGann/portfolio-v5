@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useInView } from "@/hooks/use-in-view";
 
 const roles = [
   "Automatización de procesos",
@@ -10,8 +11,14 @@ const roles = [
 
 export function RotatingRole({ className }: { className?: string }) {
   const [index, setIndex] = useState(0);
+  const { ref, inView } = useInView<HTMLSpanElement>({
+    once: false,
+    threshold: 0,
+  });
 
   useEffect(() => {
+    if (!inView) return;
+
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -22,10 +29,11 @@ export function RotatingRole({ className }: { className?: string }) {
     }, 2800);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [inView]);
 
   return (
     <span
+      ref={ref}
       aria-live="polite"
       className={cn("grid grid-cols-1", className)}
     >
@@ -36,10 +44,10 @@ export function RotatingRole({ className }: { className?: string }) {
             key={role}
             aria-hidden={!active}
             className={cn(
-              "col-start-1 row-start-1 flex items-center gap-2 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:gap-3",
+              "col-start-1 row-start-1 flex items-center gap-2 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:gap-3",
               active
-                ? "translate-y-0 scale-100 opacity-100 blur-0"
-                : "pointer-events-none scale-[0.97] opacity-0 blur-[6px]",
+                ? "translate-y-0 scale-100 opacity-100"
+                : "pointer-events-none scale-[0.97] opacity-0",
               !active && (i < index ? "-translate-y-6" : "translate-y-6"),
             )}
           >

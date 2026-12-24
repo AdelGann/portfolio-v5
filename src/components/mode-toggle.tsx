@@ -1,4 +1,3 @@
-import { flushSync } from "react-dom"
 import { Moon, Sun } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -10,43 +9,8 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { useTheme } from "@/components/theme-provider"
 
-type ThemeOption = "light" | "dark" | "system"
-
-type DocumentWithViewTransition = Document & {
-  startViewTransition?: (callback: () => void) => unknown
-}
-
 export function ModeToggle() {
   const { setTheme } = useTheme()
-
-  const changeTheme = (next: ThemeOption) => {
-    const root = document.documentElement
-    const systemIsDark = window.matchMedia(
-      "(prefers-color-scheme: dark)",
-    ).matches
-    const targetIsDark = next === "dark" || (next === "system" && systemIsDark)
-    root.style.setProperty(
-      "--theme-reveal",
-      targetIsDark ? "theme-reveal-down" : "theme-reveal-up",
-    )
-
-    const run = () => {
-      const doc = document as DocumentWithViewTransition
-
-      if (typeof doc.startViewTransition === "function") {
-        doc.startViewTransition(() => {
-          flushSync(() => setTheme(next))
-        })
-        return
-      }
-
-      root.classList.add("theme-transitioning")
-      setTheme(next)
-      window.setTimeout(() => root.classList.remove("theme-transitioning"), 450)
-    }
-
-    window.requestAnimationFrame(() => window.requestAnimationFrame(run))
-  }
 
   return (
     <DropdownMenu modal={false}>
@@ -58,13 +22,13 @@ export function ModeToggle() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => changeTheme("light")}>
+        <DropdownMenuItem onClick={() => setTheme("light")}>
           Light
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => changeTheme("dark")}>
+        <DropdownMenuItem onClick={() => setTheme("dark")}>
           Dark
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => changeTheme("system")}>
+        <DropdownMenuItem onClick={() => setTheme("system")}>
           System
         </DropdownMenuItem>
       </DropdownMenuContent>

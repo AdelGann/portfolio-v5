@@ -91,8 +91,8 @@ function ArticleCard({ article }: { article: Article }) {
 
   return (
     <TiltCard className="h-full rounded-2xl" intensity={5}>
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card/70 p-6 backdrop-blur-sm transition-colors duration-500 hover:border-primary/40">
-        <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-primary/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
+      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 transition-colors duration-500 hover:border-primary/40">
+        <div className="glow-orb pointer-events-none absolute -right-16 -top-16 h-64 w-64 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
         <div className="relative flex flex-1 flex-col">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2">

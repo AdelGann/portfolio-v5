@@ -1,3 +1,4 @@
+import { Link } from "@amazing-router/react";
 import { Mail, ArrowDown, MapPin, FileDown, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HeroDecorations } from "@/components/decorations";
@@ -112,10 +113,10 @@ export function Hero() {
             asChild
             className="w-full justify-center sm:w-auto"
           >
-            <a href="#proyectos">
+            <Link to="/#proyectos">
               <Sparkles className="h-4 w-4" />
               Ver mi trabajo
-            </a>
+            </Link>
           </Button>
         </div>
 
@@ -138,7 +139,9 @@ export function Hero() {
 
       <div className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-muted-foreground sm:flex">
         <span className="text-xs uppercase tracking-widest">Scroll</span>
-        <ArrowDown className="h-4 w-4 animate-bounce" />
+        <span className="inline-block animate-bounce">
+          <ArrowDown className="h-4 w-4" />
+        </span>
       </div>
     </section>
   );
